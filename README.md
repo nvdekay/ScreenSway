@@ -65,69 +65,90 @@ Installed apps check a signed update feed after launch and install updates only 
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white)
 ![pnpm](https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
 
-## Repository
+## 🗂️ Repository
 
 ```text
-apps/desktop       Tauri 2 + React desktop application
-apps/web           Public marketing and download website
-packages/core      Shared project model and zoom engine
-native/macos-capture  ScreenCaptureKit recording helper
-docs               Product and architecture documentation
+apps/
+├── desktop         Tauri 2 shell + React UI (studio in src/frame/)
+├── web             Landing page (EN/VI)
+├── studio-web      Browser version (beta), served at /app/
+├── site            Cloudflare Worker serving the landing + browser app
+├── downloads       Cloudflare Worker + R2: installers and update feed
+└── analytics       Cloudflare Worker + D1: anonymous usage stats and feedback
+packages/
+└── core            Shared zoom engine, spring camera, frame painter, render plan
+native/
+├── macos-capture   Swift sidecar: ScreenCaptureKit capture + MP4 exporter
+└── windows-capture Rust sidecar: capture, WASAPI audio, Media Foundation export, Whisper captions
+docs/               Product, architecture, release and validation docs
 ```
 
-## Requirements
+## 🛠️ Development
 
-- Node.js 22 or newer
-- pnpm 11 or newer
-- Rust stable
-- macOS: Xcode Command Line Tools
-- Windows: Microsoft C++ Build Tools with Windows SDK, WebView2, CMake and LLVM/libclang
+### Requirements
 
-## Development
+- **Node.js** 22+ and **pnpm** 11+
+- **Rust** stable
+- **macOS:** Xcode Command Line Tools (the capture helper needs macOS 15+)
+- **Windows:** Microsoft C++ Build Tools with Windows SDK, WebView2, CMake and LLVM/libclang
+
+### Getting started
 
 ```bash
 pnpm install
-pnpm dev:web
-pnpm dev:desktop
+
+pnpm dev:web               # landing page
+pnpm dev:site              # landing + browser version on one address (app at /app/)
+pnpm dev:studio-web        # browser version alone
+
+pnpm build:capture:macos   # macOS: build the Swift capture helper first
+pnpm dev:desktop           # desktop app
 ```
 
-On macOS, ScreenSway records a display or application window (optionally with system audio and the microphone), pauses and resumes without keeping the paused interval, previews automatic cursor-aware zooms in a studio with a customizable frame, and exports MP4 up to 4K at 60 fps. Recordings are local `.screensway` projects under `~/Movies/ScreenSway`; exports go to `~/Movies/ScreenSway/Exports`. See [docs/architecture.md](docs/architecture.md).
+On first use, macOS asks for **Screen Recording** permission. Recordings live in `~/Movies/ScreenSway`; exports go to `~/Movies/ScreenSway/Exports`.
 
-Installed builds check ScreenSway's public static update feed after launch. Updates are downloaded and installed only after Tauri verifies their embedded signature; recording, editing and export remain entirely local.
-
-The capture helper currently requires macOS 15 or newer. On first use, macOS asks for Screen Recording permission. Build the helper before starting the desktop application:
+### 🧪 Checks
 
 ```bash
-pnpm build:capture:macos
-pnpm dev:desktop
+pnpm typecheck && pnpm test                       # TS types + core and desktop UI tests
+(cd apps/desktop/src-tauri && cargo test --lib)   # Rust unit tests
+pnpm test:capture:macos                           # real screen/window/audio capture
+pnpm build:macos                                  # universal app + compressed DMG
 ```
 
-Run all checks:
+<details>
+<summary><b>About <code>test:capture:macos</code></b></summary>
+
+It performs real display and window recordings (with system audio and the default microphone; set `SCREENSWAY_TEST_MICROPHONE=0` to skip it), a trimmed export with a caption, exercises pause/resume and stop, and validates the MP4, audio track, manifest, pointer metadata and timeline alignment. With `SCREENSWAY_TEST_CAPTIONS=1` it also runs on-device captions in Vietnamese and English (needs Speech Recognition permission).
+
+It requires Screen Recording permission, an unlocked screen, and `ffprobe` from FFmpeg.
+
+</details>
+
+<details>
+<summary><b>End-to-end tests for the web apps and Workers</b></summary>
 
 ```bash
-pnpm typecheck
-pnpm build:web
-pnpm test
-pnpm test:capture:macos
-(cd apps/desktop/src-tauri && cargo test --lib)
-pnpm build:macos
+pnpm --filter @screensway/studio-web test:e2e   # browser version in Edge (BROWSER=chrome)
+pnpm --filter @screensway/analytics test:e2e    # analytics API + dashboard on a local D1
+pnpm --filter @screensway/downloads test:e2e    # downloads Worker on a local R2
 ```
 
-`test:capture:macos` performs real display and window recordings (with system audio and the default microphone; set `SCREENSWAY_TEST_MICROPHONE=0` to skip it), a trimmed export with a caption, and with `SCREENSWAY_TEST_CAPTIONS=1` on-device captions in Vietnamese and English (needs Speech Recognition permission), exercises pause/resume and stop, and validates the MP4, audio track, manifest, pointer metadata and timeline alignment. It requires Screen Recording permission, an unlocked screen, and `ffprobe` from FFmpeg. `build:macos` builds the universal app and the compressed DMG.
+</details>
 
-### Windows
+### 🪟 Windows
 
-The Windows helper (`native/windows-capture`, Rust) implements display/window capture, system audio and microphone processing, pause/resume, Studio MP4 export through 4K/60 fps, and editable offline English/Vietnamese captions with SRT. See [Windows validation and build requirements](docs/windows-validation.md). Captions use a bundled 574 MB Whisper model and require AVX2; CPU transcription can be slow.
+The Windows helper (`native/windows-capture`, Rust) implements display/window capture, system audio and microphone processing, pause/resume, Studio MP4 export up to 4K/60 fps, and editable offline English/Vietnamese captions with SRT. Captions use a bundled 574 MB Whisper model and require AVX2. See [Windows validation](docs/windows-validation.md).
 
 ```bash
-pnpm setup:windows-speech  # download and verify the bundled offline model
+pnpm setup:windows-speech   # download and verify the bundled offline model
 pnpm test:capture:windows   # real capture/audio checks; FFmpeg on PATH
 pnpm test:export:windows
 pnpm dev:desktop
 pnpm build:windows          # NSIS installer in apps/desktop/src-tauri/target/release/bundle/nsis
 ```
 
-The **Windows build** workflow runs the same build on `windows-latest` for every relevant push to `main` and uploads the installer as an artifact. It is unsigned, so SmartScreen asks for **More info → Run anyway**.
+The **Windows build** workflow runs the same build on `windows-latest` for relevant pushes to `main`.
 
 ## Releases
 
