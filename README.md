@@ -31,6 +31,40 @@ Record once. ScreenSway follows the action with smooth zooms and pans, no keyfra
 
 ---
 
+## ✨ Highlights
+
+|  |  |
+|---|---|
+| 🎯 **Cursor-aware zooms** | Zooms in where the pointer settles and pans smoothly with a spring camera. Adjust strength, timing and position, or add your own. |
+| 🔒 **Local-first** | Recordings stay on your device as `.screensway` projects in `~/Movies/ScreenSway`. No account, no watermark, no upload. |
+| 🎙️ **Audio that sounds right** | System audio and microphone with processing, webcam track with echo removal, and background music mixed on export. |
+| ✂️ **Real editing** | Trim, middle cuts with undo/redo, caption-based cuts, speed changes (0.5–8×), redactions and region capture. |
+| 💬 **Offline captions** | English and Vietnamese captions generated on-device, editable, exported as SRT. Speech search with chapters. |
+| 🖼️ **Styled frames** | Built-in styles, frame types, brand kit, and filled 9:16 output with follow or held framing. |
+| 📦 **Export anywhere** | MP4 up to 4K/60 fps, GIF, copy to clipboard, presets and a chosen export folder. |
+| ⚡ **Automation** | Quick record, opt-in shortcut keys and `screensway://` links. |
+
+## 💻 Platforms
+
+| Platform | Status | Notes |
+|---|---|---|
+| <img src="https://cdn.simpleicons.org/apple/white" width="14" /> **macOS 15+** | ✅ Stable | Universal (Apple silicon + Intel). Ad-hoc signed, not notarized yet. |
+| <img src="https://cdn.simpleicons.org/windows/0078D4" width="14" /> **Windows x64** | ✅ Available | Unsigned NSIS installer: SmartScreen asks for **More info → Run anyway**. Offline captions need AVX2. |
+| <img src="https://cdn.simpleicons.org/googlechrome/white" width="14" /> **Browser** | 🧪 Beta | Chrome/Edge on a computer at [`screensway.site/app/`](https://screensway.site/app/). No captions, library or pause. |
+
+Installed apps check a signed update feed after launch and install updates only after verifying their signature.
+
+## 🧱 Tech stack
+
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tauri](https://img.shields.io/badge/Tauri_2-24C8DB?style=flat-square&logo=tauri&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white)
+![pnpm](https://img.shields.io/badge/pnpm-F69220?style=flat-square&logo=pnpm&logoColor=white)
+
 ## Repository
 
 ```text
