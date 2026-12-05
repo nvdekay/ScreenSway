@@ -150,9 +150,19 @@ pnpm build:windows          # NSIS installer in apps/desktop/src-tauri/target/re
 
 The **Windows build** workflow runs the same build on `windows-latest` for relevant pushes to `main`.
 
-## Releases
+## 🚀 Releases
 
-Pushing a tag such as `v0.2.0` (matching the app version) triggers the macOS release workflow. It builds and verifies `ScreenSway-macos-universal.dmg`, publishes the release, and redeploys the landing page, which serves the DMG at `download/ScreenSway-macos-universal.dmg`.
+Push a tag matching the app version (for example `v0.4.4`). The release workflow builds and verifies the macOS DMG, publishes the release, dispatches the matching Windows build from the same tag, and redeploys the site and the downloads Worker. See [docs/releasing.md](docs/releasing.md).
 
-The build is ad-hoc signed and not notarized yet. See [docs/releasing.md](docs/releasing.md).
+## 🔐 Privacy
 
+ScreenSway works offline. Anonymous usage statistics are **opt-in** and never include recording content, file names or paths. The only other network request is feedback you choose to send. Details in [docs/analytics.md](docs/analytics.md).
+
+## 📄 License
+
+ScreenSway is free to use but **proprietary**: the source is public, not open source. See [LICENSE](LICENSE).
+
+<div align="center">
+<br />
+<sub>Made with 💙 in Vietnam · <a href="https://screensway.site/">screensway.site</a></sub>
+</div>
