@@ -1,10 +1,35 @@
+<div align="center">
+
+<img src="apps/desktop/app-icon.svg" alt="ScreenSway logo" width="128" height="128" />
+
 # ScreenSway
 
-ScreenSway is a local-first screen recorder that automatically follows the action with smooth cursor-aware zooms and pans.
+**Local-first screen recorder with automatic, cursor-aware zooms.**
+Record once. ScreenSway follows the action with smooth zooms and pans, no keyframes needed.
 
-Landing page: https://screensway.site/
+[![Version](https://img.shields.io/badge/version-0.4.4-0a84ff?style=flat-square)](https://github.com/nvdekay/ScreenSway/releases/latest)
+[![macOS](https://img.shields.io/badge/macOS-15%2B-000000?style=flat-square&logo=apple&logoColor=white)](https://download.screensway.site/latest/ScreenSway-macos-universal.dmg)
+[![Windows](https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square&logo=windows&logoColor=white)](https://download.screensway.site/latest/ScreenSway-windows-x64-setup.exe)
+[![Browser](https://img.shields.io/badge/Browser-beta-0a84ff?style=flat-square&logo=googlechrome&logoColor=white)](https://screensway.site/app/)
+[![License](https://img.shields.io/badge/license-proprietary-lightgrey?style=flat-square)](LICENSE)
 
-The application is free to use, has no watermark, and keeps recordings on the user's device. ScreenSway is proprietary software and is not open source.
+[![Release macOS app](https://img.shields.io/github/actions/workflow/status/nvdekay/ScreenSway/release.yml?style=flat-square&label=release)](https://github.com/nvdekay/ScreenSway/actions/workflows/release.yml)
+[![Windows build](https://img.shields.io/github/actions/workflow/status/nvdekay/ScreenSway/windows.yml?style=flat-square&label=windows%20build)](https://github.com/nvdekay/ScreenSway/actions/workflows/windows.yml)
+[![Deploy landing page](https://img.shields.io/github/actions/workflow/status/nvdekay/ScreenSway/web.yml?style=flat-square&label=site)](https://github.com/nvdekay/ScreenSway/actions/workflows/web.yml)
+
+<br />
+
+<a href="https://download.screensway.site/latest/ScreenSway-macos-universal.dmg"><img src="https://img.shields.io/badge/Download_for_macOS-0071E3?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" /></a>
+&nbsp;
+<a href="https://download.screensway.site/latest/ScreenSway-windows-x64-setup.exe"><img src="https://img.shields.io/badge/Download_for_Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" /></a>
+&nbsp;
+<a href="https://screensway.site/app/"><img src="https://img.shields.io/badge/Try_in_browser-1c1c1e?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Try in browser" /></a>
+
+[🌐 Website](https://screensway.site/) · [📖 Architecture](docs/architecture.md) · [🗺️ Roadmap](docs/product.md) · [🚀 Releasing](docs/releasing.md)
+
+</div>
+
+---
 
 ## Repository
 
